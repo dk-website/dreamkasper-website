@@ -71,15 +71,16 @@ export const FIRST = [16, 29, 9, 13, 4, 25, 24, 28, 2];
 
 /* ---------- leadership videos ---------- */
 // Add each video's YouTube ID (the part after v= in the link) to yt.
+export const YT_CHANNEL = "https://www.youtube.com/@DreamKasper/videos";
 export type PersonKey = "cto" | "product";
 export const PEOPLE: Record<PersonKey, { name: string; role: string; ini: string }> = {
   cto: { name: "Sachin Darde", role: "Founder & CTO", ini: "SD" },
   product: { name: "Head of Product", role: "Product & strategy", ini: "HP" },
 };
 export const VIDEOS: { who: PersonKey; title: string; yt: string }[] = [
-  { who: "cto", title: "Why we build cross-platform products in Flutter", yt: "" },
-  { who: "cto", title: "Architecting IoT companion apps with BLE", yt: "" },
-  { who: "cto", title: "From code review to release: our QA pipeline", yt: "" },
+  { who: "cto", title: "Flutter App Flavoring with Firebase on IOS and Android By Sachin Darde", yt: "CJ6ZPyXysFs" },
+  { who: "cto", title: "Integrating ESP32 with Flutter for IoT Read Write Operations Guide by Sachin Darde.", yt: "ZDtkT7_6Opk" },
+  { who: "cto", title: "Flutter GraphQL Query, Mutation & Subscription By Sachin Darde.", yt: "w32P95t_ufk" },
   { who: "product", title: "Taking an idea to an MVP your users love", yt: "" },
   { who: "product", title: "Designing health-tech products for India", yt: "" },
   { who: "product", title: "Working with overseas founders across time zones", yt: "" },

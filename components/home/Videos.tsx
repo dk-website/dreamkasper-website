@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { PEOPLE, VIDEOS, type PersonKey } from "@/lib/data";
+import { useState, type CSSProperties } from "react";
+import { PEOPLE, VIDEOS, YT_CHANNEL, type PersonKey } from "@/lib/data";
 
 function Play({ size, fill }: { size: number; fill: string }) {
   return (
@@ -9,6 +9,13 @@ function Play({ size, fill }: { size: number; fill: string }) {
       <path d="M8 5v14l11-7z" fill={fill} />
     </svg>
   );
+}
+
+/** YouTube thumbnails: hqdefault (always exists; `cover` crops its letterbox to 16:9) under maxresdefault (sharp, not always generated). */
+function thumb(yt: string) {
+  if (!yt) return undefined;
+  const base = `https://i.ytimg.com/vi/${encodeURIComponent(yt)}`;
+  return { "--thumb": `url(${base}/hqdefault.jpg)`, "--thumb-hd": `url(${base}/maxresdefault.jpg)` } as CSSProperties;
 }
 
 export default function Videos() {
@@ -58,11 +65,12 @@ export default function Videos() {
               ) : (
                 <>
                   <button
-                    className="poster"
+                    className={v.yt ? "poster thumb" : "poster"}
+                    style={thumb(v.yt)}
                     aria-label={`Play ${v.title}`}
                     onClick={() => setMode(v.yt ? "playing" : "missing")}
                   >
-                    <span className="big">{pp.ini}</span>
+                    {!v.yt && <span className="big">{pp.ini}</span>}
                     <span className="pl"><Play size={30} fill="#04599c" /></span>
                     <h3>{v.title}</h3>
                     <span>{pp.name} · {pp.role}</span>
@@ -73,7 +81,7 @@ export default function Videos() {
             </div>
             <a
               className="yt"
-              href={v.yt ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.yt)}` : "https://www.youtube.com/"}
+              href={YT_CHANNEL}
               target="_blank"
               rel="noopener"
             >
@@ -83,7 +91,7 @@ export default function Videos() {
           <div className="list">
             {vs.map((x, i) => (
               <button key={x.title} className="li" aria-current={i === cur} onClick={() => { setCur(i); setMode("poster"); }}>
-                <span className="th"><Play size={20} fill="#fff" /></span>
+                <span className={x.yt ? "th thumb" : "th"} style={thumb(x.yt)}><Play size={20} fill="#fff" /></span>
                 <span>
                   <b>{x.title}</b>
                   <small>{pp.name}</small>
@@ -92,7 +100,9 @@ export default function Videos() {
             ))}
           </div>
         </div>
-        <p className="note">Sample video titles — replace with your YouTube links in the VIDEOS list.</p>
+        {vs.some((x) => !x.yt) && (
+          <p className="note">Sample video titles — replace with your YouTube links in the VIDEOS list.</p>
+        )}
       </div>
     </section>
   );
