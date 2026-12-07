@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
-const script = fs.readFileSync('build/web/upwork/callback.js', 'utf8');
+const script = fs.readFileSync('public/upwork/callback.js', 'utf8');
 function load(search = '', hash = '', clipboardFails = false, historyFails = false) {
   const elements = new Map();
   const events = {};
@@ -70,15 +70,14 @@ test('failure to clean the URL stops the handoff', () => {
   assert.equal(page.el('handoff').hidden, true);
   assert.match(page.el('title').textContent, /Restart/);
 });
-test('both hosting targets place callback before marketing fallback and apply security headers', () => {
-  const config = JSON.parse(fs.readFileSync('firebase.json', 'utf8'));
-  for (const hosting of config.hosting) {
-    assert.equal(hosting.rewrites[0].source, '/upwork/callback{,/**}');
-    assert.equal(hosting.rewrites[0].destination, '/upwork/callback.html');
-    const headers = Object.fromEntries(hosting.headers.find(h => h.source === '/upwork/**').headers.map(h => [h.key, h.value]));
-    assert.match(headers['Cache-Control'], /no-store/);
-    assert.equal(headers['Referrer-Policy'], 'no-referrer');
-    assert.match(headers['Content-Security-Policy'], /connect-src 'none'/);
-    assert.match(headers['Content-Security-Policy'], /frame-ancestors 'none'/);
-  }
+test('Next config routes the callback to the static page and applies security headers', () => {
+  const config = require('../upwork-callback.config.cjs');
+  const sources = config.rewrites.map(r => r.source);
+  assert.deepEqual(sources, ['/upwork/callback', '/upwork/callback/:path*']);
+  for (const r of config.rewrites) assert.equal(r.destination, '/upwork/callback.html');
+  const headers = Object.fromEntries(config.headers.find(h => h.source === '/upwork/:path*').headers.map(h => [h.key, h.value]));
+  assert.match(headers['Cache-Control'], /no-store/);
+  assert.equal(headers['Referrer-Policy'], 'no-referrer');
+  assert.match(headers['Content-Security-Policy'], /connect-src 'none'/);
+  assert.match(headers['Content-Security-Policy'], /frame-ancestors 'none'/);
 });

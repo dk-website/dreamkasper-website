@@ -1,28 +1,25 @@
 # Upwork authorization callback
 
-The existing Dream Kasper Firebase website hosts a static manual OAuth handoff at:
+The Dream Kasper Next.js site serves a static manual OAuth handoff at:
 
 https://dreamkasper.com/upwork/callback
 
-This page is an OAuth redirect destination, not a webhook receiver. It requires no
-Next.js app, npm installation, hosted function, API secret, or database. Existing
-marketing pages and the production deployment workflow remain intact.
+This page is an OAuth redirect destination, not a webhook receiver. It needs no
+hosted function, API secret, or database: it is three static files in
+`public/upwork/` (`callback.html`, `callback.css`, `callback.js`). The rewrite from
+`/upwork/callback` to `callback.html` and the security headers are defined in
+`upwork-callback.config.cjs` and applied by `next.config.ts`.
 
-## Deploy
-
-From this repository, with Firebase CLI installed and signed in:
+## Check
 
 ```sh
-node --check build/web/upwork/callback.js
+node --check public/upwork/callback.js
 node --test tests/upwork-callback.test.cjs
-git diff --check
-firebase deploy -P dreamkasper-website --only hosting:production
 ```
 
-Alternatively, the existing GitHub Actions workflow deploys when changes are pushed
-to `master`. Deployment publishes the entire current `build/web` directory and
-hosting configuration, not just the callback. This change does not deploy anything
-by itself.
+The rewrite and headers only apply when the site runs on a Next.js server
+(`next start` or a host that supports Next.js). A host that serves plain static
+files must reproduce the same rewrite and headers itself.
 
 After deployment, open `/upwork/callback` without parameters to see the waiting
 state. For a harmless copy-button check, use
@@ -83,7 +80,7 @@ be sent to this route.
 ## Verification
 
 `node --test tests/upwork-callback.test.cjs` exercises callback behavior in a Node
-DOM harness and checks Firebase routing/header configuration. It does not establish
+DOM harness and checks the Next.js routing/header configuration. It does not establish
 real browser clipboard permission behavior or a working Upwork OAuth exchange.
 
 Reference: https://www.upwork.com/developer/documentation/graphql/api/docs/index.html

@@ -76,13 +76,13 @@ export const PEOPLE: Record<PersonKey, { name: string; role: string; ini: string
   cto: { name: "Sachin Darde", role: "Founder & CTO", ini: "SD" },
   product: { name: "Head of Product", role: "Product & strategy", ini: "HP" },
 };
-export const VIDEOS: { who: PersonKey; title: string; len: string; yt: string }[] = [
-  { who: "cto", title: "Why we build cross-platform products in Flutter", len: "", yt: "" },
-  { who: "cto", title: "Architecting IoT companion apps with BLE", len: "", yt: "" },
-  { who: "cto", title: "From code review to release: our QA pipeline", len: "", yt: "" },
-  { who: "product", title: "Taking an idea to an MVP your users love", len: "", yt: "" },
-  { who: "product", title: "Designing health-tech products for India", len: "", yt: "" },
-  { who: "product", title: "Working with overseas founders across time zones", len: "", yt: "" },
+export const VIDEOS: { who: PersonKey; title: string; yt: string }[] = [
+  { who: "cto", title: "Why we build cross-platform products in Flutter", yt: "" },
+  { who: "cto", title: "Architecting IoT companion apps with BLE", yt: "" },
+  { who: "cto", title: "From code review to release: our QA pipeline", yt: "" },
+  { who: "product", title: "Taking an idea to an MVP your users love", yt: "" },
+  { who: "product", title: "Designing health-tech products for India", yt: "" },
+  { who: "product", title: "Working with overseas founders across time zones", yt: "" },
 ];
 
 /* ---------- testimonials ---------- */
