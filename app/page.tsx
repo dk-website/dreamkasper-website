@@ -108,7 +108,7 @@ export default function Home() {
           <div className="stats">
             <div><b>40+</b><span>Projects delivered</span></div>
             <div><b>30+</b><span>Clients served</span></div>
-            <div><b>6+</b><span>Years in business</span></div>
+            <div><b>10+</b><span>Years in business</span></div>
             <div><b>25+</b><span>Team strength</span></div>
           </div>
         </div>

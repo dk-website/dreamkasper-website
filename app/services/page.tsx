@@ -50,7 +50,7 @@ export default function ServicesPage() {
         <div className="wrap">
           <div className="stats">
             <div><b>40+</b><span>Projects completed</span></div>
-            <div><b>6+</b><span>Years in business</span></div>
+            <div><b>10+</b><span>Years in business</span></div>
             <div><b>30+</b><span>Clients served</span></div>
             <div><b>25+</b><span>Team members</span></div>
           </div>
