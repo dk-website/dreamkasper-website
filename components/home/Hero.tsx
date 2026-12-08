@@ -47,7 +47,8 @@ export default function Hero() {
     function draw() {
       const W = innerWidth, H = innerHeight, cx = W / 2, mob = W < 700;
       const range = hero.offsetHeight - H;
-      const raw = reduce ? 1 : cl(-hero.getBoundingClientRect().top / (range * 0.5), 0, 1);
+      // Mobile shows the finished (laptop) state statically; no scroll morph.
+      const raw = reduce || mob ? 1 : cl(-hero.getBoundingClientRect().top / (range * 0.5), 0, 1);
       const p = ease(raw);
       const pw = mob ? W * 0.84 : Math.min(390, W * 0.8), lw = Math.min(1140, W * (mob ? 0.92 : 0.9));
       const fw = lerp(pw, lw, p), ftop = lerp(mob ? 84 : 62, mob ? 96 : 108, p);

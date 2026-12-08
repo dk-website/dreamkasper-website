@@ -72,6 +72,7 @@
   .chip b{font-weight:400;min-width:1ch}
   .chip b::after{content:"";display:inline-block;width:1.5px;height:1em;margin-left:2px;vertical-align:-2px;background:#2c3a4e;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
+  @media(max-width:699px){.hero{height:100vh}}
   @media(max-width:700px){.chip,.arc{display:none}.hh h1{font-size:27px}.notch{width:110px;margin-left:-55px;height:26px}}
 
   /* ================= services (home) ================= */
